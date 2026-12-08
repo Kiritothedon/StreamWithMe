@@ -1,22 +1,25 @@
 {
-  "name": "netflixparty4all",
-  "version": "1.0.0",
-  "description": "",
-  "main": "urlcode.js",
+  "name": "stream-with-me",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Private watch-together rooms with synchronized playback and chat",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start" : "node server.js"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --check public/app.js",
+    "test:browser": "node scripts/browser-check.cjs"
   },
   "author": "De'Mondre Z",
   "license": "ISC",
   "dependencies": {
-    "express": "^4.18.2",
-    "i": "^0.3.7",
-    "npm": "^6.14.18",
-    "videojs-youtube": "^2.6.1",
-    "ws": "^7.5.9"
+    "ws": "^8.23.1"
   },
   "devDependencies": {
-    "video.js": "^7.21.4"
+    "playwright": "^1.65.2"
   }
 }

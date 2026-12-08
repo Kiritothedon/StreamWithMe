@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101218">
+  <title>StreamWithMe — Better together</title>
+  <link rel="stylesheet" href="/main.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="/" aria-label="StreamWithMe home"><span class="logo">▶︎</span> Stream<span>WithMe</span></a><span class="connection" id="connection" role="status">Connecting…</span></header>
+  <main>
+    <section id="lobby" class="lobby">
+      <span class="eyebrow">GOOD COMPANY. GREAT WATCHES.</span>
+      <h1>Your couch.<br>Your people.<br><em>Same moment.</em></h1>
+      <p class="intro">Turn a link into movie night. Watch in sync, chat as it happens, and make a little room for your favorite people.</p>
+      <form id="join-form" class="join-card">
+        <h2 id="join-title">Start something together</h2>
+        <label for="name">What should we call you?</label>
+        <div class="input-row"><input id="name" name="name" placeholder="Your display name" maxlength="32" required autocomplete="nickname"><button id="join-button" disabled>Create a room <span>↗</span></button></div>
+        <p id="join-hint">No sign-up. Share a private link. Up to 20 friends.</p>
+      </form>
+      <div class="features"><span>◎ &nbsp; Synchronized playback</span><span>◇ &nbsp; Invite-only links</span><span>↗ &nbsp; YouTube & direct video</span></div>
+      <p class="fine-print">Supports YouTube and HTTPS MP4, WebM, and Ogg links. Subscription streaming services aren’t supported.</p>
+    </section>
+    <section id="room" hidden>
+      <div class="room-heading"><div><span class="eyebrow">YOUR WATCH ROOM</span><h1>Everyone’s here for this.</h1></div><button id="invite" class="secondary">Copy invite link ↗</button></div>
+      <div class="room-grid">
+        <div class="watch-column">
+          <form id="media-form"><label for="media-url">What are we watching? <span id="host-hint">Only the host can change the video.</span></label><div class="input-row"><input id="media-url" type="url" placeholder="Paste a YouTube or direct video link" required maxlength="2048"><button id="load">Load video</button></div></form>
+          <div class="screen"><div id="empty-player"><span class="big-play">▷</span><h2>The best part is sharing it.</h2><p>Your video will appear here when the host loads a link.</p></div><div id="player"></div></div>
+          <div class="controls"><button id="play" class="secondary" disabled>Play</button><label for="seek" class="sr-only">Video position</label><input id="seek" type="range" min="0" max="100" value="0" step="0.1" disabled><span id="time">0:00 / 0:00</span><label for="volume">Volume</label><input id="volume" type="range" min="0" max="100" value="80"><button id="fullscreen" class="secondary">Full screen</button><button id="resync" class="secondary">Sync me</button></div>
+          <p class="playback-note" id="playback-note">The host controls play, pause, and seeking. Everyone controls their own volume.</p>
+          <button id="enable-playback" class="secondary" hidden>Enable playback on this device</button>
+          <div class="room-footer"><span id="room-status" role="status">Waiting for a video</span><button id="leave" class="text-button">Leave room</button></div>
+        </div>
+        <aside class="social"><div class="people"><h2>In good company <span id="count">0</span></h2><ul id="members"></ul></div><div class="chat-heading"><h2>Room chat</h2><span>Make it a conversation.</span></div><ol id="messages" aria-live="polite" aria-label="Room messages"></ol><form id="chat-form"><label for="message" class="sr-only">Message the room</label><div class="input-row"><input id="message" placeholder="Say something…" maxlength="500" required autocomplete="off"><button aria-label="Send message">↑</button></div></form></aside>
+      </div>
+    </section>
+    <p id="notice" class="notice" role="alert" hidden></p>
+  </main>
+  <footer>STREAMWITHME <span>A little closer, wherever you are.</span></footer>
+</body>
+</html>
